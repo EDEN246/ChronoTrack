@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ChronoTrack">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>ChronoTrack</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f9;--card:#fff;--tx:#1e1b3a;--mu:#6b7090;--pr:#4f46e5;--prt:#fff;--gr:#059669;--rd:#e11d48;--pu:#7c3aed;--bd:#e4e6f2;--soft:#eef0fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12121f;--card:#1c1c30;--tx:#ececf8;--mu:#9a9cc0;--pr:#818cf8;--prt:#12121f;--gr:#34d399;--rd:#fb7185;--pu:#a78bfa;--bd:#2c2c48;--soft:#26264a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12121f;--card:#1c1c30;--tx:#ececf8;--mu:#9a9cc0;--pr:#818cf8;--prt:#12121f;--gr:#34d399;--rd:#fb7185;--pu:#a78bfa;--bd:#2c2c48;--soft:#26264a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{overflow-x:hidden;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;padding-bottom:84px;min-height:100vh}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:10px 14px 8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.brand{font-weight:800;font-size:20px}.brand small{display:block;font-weight:400;font-size:12px;color:var(--mu)}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:18px;cursor:pointer}
+.datebar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px}
+.datebar .ib{flex:none}
+.dt{flex:1;position:relative;text-align:center;font-weight:600;line-height:1.3;padding:2px 0}
+.dt small{display:block;color:var(--mu);font-weight:400;font-size:12px}
+.dt input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+main{padding:6px 14px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card{min-width:0;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px}
+.card h3{font-size:16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px}
+.stat span{font-size:12px;color:var(--mu)}.stat b{display:block;font-size:22px;margin-top:2px}
+.pos{color:var(--gr)}.neg{color:var(--rd)}.pur{color:var(--pu)}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pr)}
+textarea{min-height:90px;resize:vertical}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--pr);color:var(--prt);width:100%}
+.btn.sm{width:auto;padding:6px 12px}.btn.out{background:var(--soft);color:var(--tx)}
+.seg{display:flex;gap:8px;margin-bottom:8px}.seg button{flex:1;font:inherit;font-weight:600;border:1px solid var(--bd);background:var(--soft);color:var(--tx);border-radius:12px;padding:9px;cursor:pointer}
+.seg button.on.e{background:var(--rd);color:#fff;border-color:var(--rd)}.seg button.on.i{background:var(--gr);color:#fff;border-color:var(--gr)}.seg button.on.p{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}.row small{display:block;color:var(--mu)}
+.x{border:0;background:none;color:var(--mu);font-size:18px;cursor:pointer}
+.empty{text-align:center;color:var(--mu);padding:18px 0;font-size:14px}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--pr)}
+.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+.tabs button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;font-weight:600;padding:4px 0;cursor:pointer;border-radius:12px}
+.tabs button span{display:block;font-size:20px}.tabs button.on{color:var(--pr);background:var(--soft)}
+.dn b{text-decoration:line-through;color:var(--mu)}.dn small{opacity:.7}
+.toast{position:fixed;bottom:92px;inset-inline:14px;background:var(--tx);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.toast button{border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">ChronoTrack<small>عالمك الزمني الخاص</small></div>
+    <button class="ib" id="th" aria-label="تبديل الوضع الليلي">🌙</button>
+  </div>
+  <div class="datebar">
+    <button class="ib" onclick="mv(-1)" aria-label="اليوم السابق">›</button>
+    <div class="dt"><span id="dl"></span><small id="dw"></small><input type="date" id="dp" aria-label="اختيار التاريخ"></div>
+    <button class="ib" onclick="mv(1)" aria-label="اليوم التالي">‹</button>
+  </div>
+</header>
+<main id="m"></main>
+<nav class="tabs" id="tb"></nav>
+<div id="ts"></div>
+<script>
+var KEY="chronotrack_v2",VER="0.8.0";
+var CE=["🍔 طعام ومشروبات","🚗 مواصلات","🏠 فواتير وسكن","🛍️ تسوق","🎮 ترفيه","💊 صحة","📦 أخرى"];
+var CI=["💼 عمل / راتب","🎁 هدية","📦 أخرى"];
+var TABS=[["f","💰","المال"],["e","📅","المواعيد"],["m","⚙️","المزيد"]];
+var S={start:null,date:new Date().toISOString().slice(0,10),tx:[],ev:[],dark:null};
+try{var raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+var ed=null,tab="f",kind="e",evAll=false,q="",undo=null,msg="";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fx(n){return Number(n).toFixed(2)}
+function uid(){return Date.now()+Math.random()}
+function addDays(iso,n){var d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function fmt(iso,o){return new Date(iso+"T00:00:00Z").toLocaleDateString("ar",Object.assign({timeZone:"UTC"},o))}
+function theme(){var d=S.dark===null?matchMedia("(prefers-color-scheme:dark)").matches:S.dark;document.documentElement.setAttribute("data-theme",d?"dark":"light");document.getElementById("th").textContent=d?"☀️":"🌙"}
+document.getElementById("th").onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";S.dark=!d;save();theme()};
+function mv(n){S.date=addDays(S.date,n);save();head();draw()}
+document.getElementById("dp").onchange=function(){if(this.value){S.date=this.value;save();head();draw()}};
+function head(){document.getElementById("dl").textContent=fmt(S.date,{day:"numeric",month:"long",year:"numeric"});document.getElementById("dw").textContent=fmt(S.date,{weekday:"long"});document.getElementById("dp").value=S.date}
+function nav(){document.getElementById("tb").innerHTML=TABS.map(function(t){return'<button class="'+(tab===t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+"</span>"+t[2]+"</button>"}).join("")}
+function go(t){tab=t;nav();draw();scrollTo(0,0)}
+function toast(t,u){var el=document.getElementById("ts");el.innerHTML='<div class="toast"><span>'+t+"</span>"+(u?'<button onclick="undoDel()">تراجع</button>':"")+"</div>";clearTimeout(toast.h);toast.h=setTimeout(function(){el.innerHTML=""},4000)}
+
+/* ---------- المال ---------- */
+function sums(){var i=0,e=0,td=0;S.tx.forEach(function(t){if(t.k==="i")i+=t.a;else{e+=t.a;if(t.d===S.date)td+=t.a}});return{i:i,e:e,td:td,b:i-e}}
+function txRow(t){return'<div class="row"><div><b>'+esc(t.c)+"</b><small>"+esc(t.n||"")+(q?" · "+fmt(t.d,{day:"numeric",month:"short"}):"")+'</small></div><div><b class="'+(t.k==="i"?"pos":"neg")+'">'+(t.k==="i"?"+":"−")+fx(t.a)+'</b> <button class="x" data-i="'+t.id+'" onclick="editTx(this.dataset.i)" aria-label="تعديل">✎</button><button class="x" onclick="delTx(\''+t.id+'\')" aria-label="حذف">✕</button></div></div>'}
+function listTx(){
+  var l=q?S.tx.filter(function(t){return(t.c+" "+(t.n||"")+" "+t.a).toLowerCase().indexOf(q.toLowerCase())>-1}):S.tx.filter(function(t){return t.d===S.date});
+  l=l.slice().reverse();
+  var net=l.reduce(function(s,t){return s+(t.k==="i"?t.a:-t.a)},0);
+  return(l.length?l.map(txRow).join(""):'<div class="empty">'+(q?"لا نتائج لهذا البحث":"لا معاملات في هذا اليوم. سجّل أول معاملة من الأعلى.")+"</div>")+'<div class="row"><b>'+(q?"صافي النتائج":"صافي اليوم")+'</b><b class="'+(net>=0?"pos":"neg")+'">'+(net>=0?"+":"")+fx(net)+"</b></div>"
+}
+function fin(){
+  var s=sums(),cats=(kind==="e"?CE:CI).concat((S.cats||{})[kind]||[]);
+  return'<div class="grid"><div class="stat"><span>الرصيد الحالي</span><b>'+fx(s.b)+'</b></div><div class="stat"><span>مصاريف اليوم</span><b class="pur">'+fx(s.td)+'</b></div><div class="stat"><span>الأموال المكتسبة</span><b class="pos">'+fx(s.i)+'</b></div><div class="stat"><span>إجمالي المصاريف</span><b class="neg">'+fx(s.e)+"</b></div></div>"+
+  '<div class="card"><h3>معاملة جديدة</h3><div class="seg"><button class="e '+(kind==="e"?"on":"")+'" onclick="setK(\'e\')">مصروف 🔴</button><button class="i '+(kind==="i"?"on":"")+'" onclick="setK(\'i\')">دخل 🟢</button></div>'+
+  '<input id="am" type="number" inputmode="decimal" placeholder="المبلغ"><select id="ct">'+cats.map(function(c){return"<option>"+c+"</option>"}).join("")+'</select><div style="display:flex;gap:8px;margin-bottom:8px"><input id="nc" placeholder="فئة جديدة…" style="margin:0"><button class="btn sm out" onclick="addCat()">+ فئة</button></div><input id="nt" placeholder="ملاحظة أو المورد (اختياري)">'+(ed?'<button class="btn" onclick="addTx()">حفظ التعديل</button><button class="btn out" style="margin-top:6px" onclick="ed=null;draw()">إلغاء</button>':'<button class="btn" onclick="addTx()">+ تسجيل</button>')+'</div>'+
+  '<div class="card"><h3>سجل المعاملات</h3><input id="qs" type="search" placeholder="بحث في كل المعاملات…" value="'+esc(q)+'" oninput="q=this.value;document.getElementById(\'tl\').innerHTML=listTx()"><div id="tl">'+listTx()+"</div></div>"
+}
+function setK(k){kind=k;draw()}
+function addTx(){var a=parseFloat(document.getElementById("am").value);if(!(a>0)){toast("اكتب مبلغاً أكبر من صفر");return}
+  var c=document.getElementById("ct").value,n=document.getElementById("nt").value.trim();
+  if(ed){var t=S.tx.find(function(x){return String(x.id)===String(ed)});if(t){t.k=kind;t.a=a;t.c=c;t.n=n}ed=null}else S.tx.push({id:uid(),k:kind,a:a,c:c,n:n,d:S.date});save();draw();if(kind==="e")chk(c)}
+function addCat(){var v=document.getElementById("nc").value.trim();if(!v){toast("اكتب اسم الفئة");return}S.cats=S.cats||{e:[],i:[]};S.cats[kind].push(v);save();draw()}
+function editTx(id){var t=S.tx.find(function(x){return String(x.id)===String(id)});if(!t)return;ed=id;kind=t.k;draw();document.getElementById("am").value=t.a;var s=document.getElementById("ct");if(!Array.prototype.some.call(s.options,function(o){return o.value===t.c}))s.add(new Option(t.c,t.c));s.value=t.c;document.getElementById("nt").value=t.n||"";scrollTo(0,0)}
+function delTx(id){var i=S.tx.findIndex(function(t){return String(t.id)===String(id)});if(i<0)return;undo={l:"tx",i:i,v:S.tx.splice(i,1)[0]};save();draw();toast("تم حذف المعاملة",1)}
+function undoDel(){if(!undo)return;var l=undo.l==="tx"?S.tx:S.ev;l.splice(undo.i,0,undo.v);undo=null;save();draw();document.getElementById("ts").innerHTML=""}
+
+/* ---------- المواعيد ---------- */
+function evs(){return S.ev.filter(function(e){return evAll?e.d>=S.date:e.d===S.date}).sort(function(a,b){return(a.x?1:0)-(b.x?1:0)||(a.d<b.d?-1:1)})}
+function eve(){
+  var l=evs();
+  return'<div class="card"><h3>موعد جديد</h3><input id="et" placeholder="عنوان الموعد أو المهمة"><input id="ed" type="date" value="'+S.date+'"><button class="btn" onclick="addEv()">+ جدولة</button></div>'+
+  '<div class="card"><div class="seg"><button class="p '+(!evAll?"on":"")+'" onclick="evAll=false;draw()">مواعيد اليوم</button><button class="p '+(evAll?"on":"")+'" onclick="evAll=true;draw()">القادمة</button></div>'+
+  (l.length?l.map(function(e){return'<div class="row'+(e.x?" dn":"")+'"><div><b>'+esc(e.t)+"</b><small>"+fmt(e.d,{weekday:"long",day:"numeric",month:"long"})+'</small></div><div style="display:flex;align-items:center;gap:4px"><button class="btn sm '+(e.x?"out":"")+'" onclick="doneEv(\''+e.id+'\')">'+(e.x?"↺ تراجع":"✓ إنجاز")+'</button><button class="x" onclick="delEv(\''+e.id+'\')" aria-label="حذف">✕</button></div></div>'}).join(""):'<div class="empty">لا مواعيد هنا. أضف موعداً من الأعلى.</div>')+"</div>"
+}
+function addEv(){var t=document.getElementById("et").value.trim(),d=document.getElementById("ed").value;if(!t||!d){toast("اكتب العنوان والتاريخ");return}S.ev.push({id:uid(),t:t,d:d});save();draw()}
+function doneEv(id){var e=S.ev.find(function(x){return String(x.id)===String(id)});if(!e)return;e.x=!e.x;save();draw();if(e.x)toast("تم إنجاز الموعد ✅")}
+function delEv(id){var i=S.ev.findIndex(function(e){return String(e.id)===String(id)});if(i<0)return;undo={l:"ev",i:i,v:S.ev.splice(i,1)[0]};save();draw();toast("تم حذف الموعد",1)}
+
+/* ---------- الميزانية ---------- */
+function bcats(){return CE.concat((S.cats||{}).e||[])}
+function budv(by){var b=S.bud||{},ks=Object.keys(b),o='<div class="card"><h3>الميزانية الشهرية</h3>';
+ o+=ks.length?ks.map(function(k){var sp=by[k]||0,p=sp/b[k];return'<div style="margin-bottom:10px"><div class="row" style="border:0;padding:0"><span>'+esc(k)+'</span><span><b class="'+(p>1?"neg":"")+'">'+fx(sp)+'</b> / '+fx(b[k])+' <button class="x" data-k="'+esc(k)+'" onclick="delBud(this.dataset.k)" aria-label="حذف">✕</button></span></div><div class="bar"><i style="width:'+Math.min(100,Math.round(p*100))+'%;background:'+(p>1?"var(--rd)":p>.8?"var(--pu)":"var(--pr)")+'"></i></div>'+(p>1?'<small class="neg">تجاوزت الميزانية بـ '+fx(sp-b[k])+'</small>':'')+'</div>'}).join(""):'<div class="empty">لا ميزانيات بعد.</div>';
+ return o+'<select id="bc">'+bcats().map(function(c){return"<option>"+esc(c)+"</option>"}).join("")+'</select><input id="ba" type="number" inputmode="decimal" placeholder="الحد الشهري"><button class="btn" onclick="setBud()">حفظ الميزانية</button></div>'}
+function setBud(){var c=document.getElementById("bc").value,a=parseFloat(document.getElementById("ba").value);if(!(a>0)){toast("اكتب مبلغاً أكبر من صفر");return}S.bud=S.bud||{};S.bud[c]=a;save();draw();toast("تم حفظ الميزانية")}
+function delBud(k){if(S.bud){delete S.bud[k];save();draw()}}
+function chk(c){var b=(S.bud||{})[c];if(!b)return;var ym=S.date.slice(0,7),sp=0;S.tx.forEach(function(t){if(t.k==="e"&&t.c===c&&t.d.slice(0,7)===ym)sp+=t.a});if(sp>b)toast("⚠️ تجاوزت ميزانية "+esc(c)+" ("+fx(sp)+" من "+fx(b)+")");else if(sp>b*.8)toast("تنبيه: وصلت "+Math.round(sp/b*100)+"% من ميزانية "+esc(c))}
+
+/* ---------- المزيد ---------- */
+function more(){
+  var ym=S.date.slice(0,7),mi=0,me=0,by={};
+  S.tx.forEach(function(t){if(t.d.slice(0,7)!==ym)return;if(t.k==="i")mi+=t.a;else{me+=t.a;by[t.c]=(by[t.c]||0)+t.a}});
+  var ks=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
+  return'<div class="card"><h3>ملخص شهر '+fmt(S.date,{month:"long",year:"numeric"})+'</h3><div class="grid"><div class="stat"><span>الدخل</span><b class="pos">'+fx(mi)+'</b></div><div class="stat"><span>المصاريف</span><b class="neg">'+fx(me)+"</b></div></div></div>"+
+  '<div class="card"><h3>المصاريف حسب الفئة</h3>'+(ks.length?ks.map(function(k){return'<div style="margin-bottom:10px"><div class="row" style="border:0;padding:0"><span>'+esc(k)+"</span><b>"+fx(by[k])+'</b></div><div class="bar"><i style="width:'+Math.round(by[k]/me*100)+'%"></i></div></div>'}).join(""):'<div class="empty">لا مصاريف في هذا الشهر.</div>')+"</div>"+
+  budv(by)+'<div class="card"><h3>حفظ واستيراد</h3><p style="color:var(--mu);font-size:13px;margin-bottom:8px">بياناتك محفوظة في هذا المتصفح. انسخها كنسخة احتياطية، أو الصق نسخة سابقة لاستيرادها.</p><textarea id="bk" placeholder="الصق بيانات النسخة الاحتياطية هنا"></textarea><div class="grid"><button class="btn out" onclick="cp()">نسخ البيانات</button><button class="btn" onclick="imp()">استيراد</button></div><div class="grid" style="margin-top:8px"><button class="btn out" onclick="dl()">⬇ تنزيل ملف</button><button class="btn" onclick="document.getElementById(\'fl\').click()">📂 استيراد من ملف</button></div><input type="file" id="fl" accept=".json,application/json" style="display:none" onchange="impF(this)"></div>'+
+  '<div class="card"><h3>تاريخ البداية</h3><div class="row"><span>بدأت في</span><b>'+fmt(S.start,{day:"numeric",month:"long",year:"numeric"})+'</b></div><input id="sd2" type="date" value="'+S.start+'"><div class="grid"><button class="btn out" onclick="S.date=S.start;save();head();draw()">العودة للبداية</button><button class="btn" onclick="setStart()">تغيير البداية</button></div></div>'+
+  '<div class="card"><h3>عن التطبيق</h3><div class="row"><span>ChronoTrack</span><b>الإصدار '+VER+"</b></div></div>"
+}
+function cp(){var b=document.getElementById("bk");b.value=JSON.stringify(S);b.select();try{navigator.clipboard.writeText(b.value).then(function(){toast("تم نسخ البيانات")},function(){toast("حدّد النص ثم انسخه يدوياً")})}catch(e){toast("حدّد النص ثم انسخه يدوياً")}}
+function imp(){var v=document.getElementById("bk").value.trim();if(!v){toast("الصق البيانات أولاً");return}load(v)}
+function load(v){try{var o=JSON.parse(v);if(!Array.isArray(o.tx))throw 0;S=Object.assign(S,o);save();head();draw();toast("تم الاستيراد")}catch(e){toast("البيانات غير صالحة")}}
+function impF(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=function(){load(String(r.result))};r.onerror=function(){toast("تعذّرت قراءة الملف")};r.readAsText(f);el.value=""}
+function dl(){var nm="chronotrack-"+new Date().toISOString().slice(0,10)+".json",txt=JSON.stringify(S,null,1);
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)){try{var f=new File([txt],nm,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}}catch(e){}}
+  try{var u=URL.createObjectURL(new Blob([txt],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);toast("تم تنزيل الملف")}catch(e){toast("تعذّر التنزيل، استخدم نسخ البيانات")}}
+
+function setup(){return'<div class="card"><h3>متى تبدأ رحلتك؟</h3><p style="color:var(--mu);font-size:14px;margin-bottom:10px">اختر تاريخ البداية. تقدر تغيّره لاحقاً من تبويب المزيد.</p><input id="sd" type="date" value="'+S.date+'"><button class="btn" onclick="startNow()">ابدأ</button></div>'}
+function startNow(){var v=document.getElementById("sd").value;if(!v){toast("اختر تاريخاً");return}S.start=v;S.date=v;save();head();draw()}
+function setStart(){var v=document.getElementById("sd2").value;if(v){S.start=v;S.date=v;save();head();draw();toast("تم تغيير تاريخ البداية")}}
+function draw(){
+  var m=document.getElementById("m");
+  if(!S.start){m.innerHTML=setup();return}
+  m.innerHTML=tab==="f"?fin():tab==="e"?eve():more();
+}
+theme();head();nav();draw();
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body>
+</html>
